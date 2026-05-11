@@ -19,7 +19,10 @@ export function Hero() {
         className="absolute inset-0 bg-aa-blue-hero/85 mix-blend-multiply"
         aria-hidden
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-aa-blue-hero/90 via-aa-blue-hero/55 to-aa-blue-hero/65" aria-hidden />
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-aa-blue-hero/90 via-aa-blue-hero/55 to-aa-blue-hero/65"
+        aria-hidden
+      />
 
       <div className="relative z-10 flex min-h-[min(88vh,720px)] flex-col items-center justify-center px-4 py-20 text-center sm:px-6">
         <h1 className="max-w-4xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[2.75rem] xl:text-5xl">

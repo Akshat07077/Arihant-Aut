@@ -14,15 +14,27 @@ const nav = [
 ] as const;
 
 function SearchField() {
+  const pathname = usePathname();
+  const onProjects =
+    pathname === "/our-projects" || pathname.startsWith("/our-projects/");
+  const onProducts =
+    pathname === "/products" || pathname.startsWith("/products/");
+  const placeholder = onProjects
+    ? "Search projects..."
+    : onProducts
+      ? "Search products..."
+      : "Search...";
+  const action = onProjects ? "/our-projects" : "/products";
+
   return (
     <form
-      action="/products"
+      action={action}
       method="get"
       className="hidden w-full max-w-[220px] lg:block xl:max-w-[260px]"
       role="search"
     >
       <label htmlFor="header-search" className="sr-only">
-        Search products
+        {onProjects ? "Search projects" : onProducts ? "Search products" : "Search"}
       </label>
       <div className="relative">
         <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-aa-muted">
@@ -44,7 +56,7 @@ function SearchField() {
           id="header-search"
           name="q"
           type="search"
-          placeholder="Search products..."
+          placeholder={placeholder}
           className="h-10 w-full rounded-full border border-aa-border bg-aa-search-bg py-2 pl-10 pr-4 text-sm text-aa-black placeholder:text-aa-muted outline-none ring-aa-lime focus:border-aa-lime focus:ring-2 focus:ring-aa-lime/30"
         />
       </div>
@@ -54,6 +66,8 @@ function SearchField() {
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const onProducts =
+    pathname === "/products" || pathname.startsWith("/products/");
 
   return (
     <header className="sticky top-0 z-50 border-b border-aa-border bg-aa-white shadow-sm">
@@ -70,13 +84,13 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative pb-1 transition-colors hover:text-[#2d7a3e] ${
-                  active ? "text-[#2d7a3e]" : ""
+                className={`relative pb-1 transition-colors hover:text-aa-lime ${
+                  active ? "text-aa-lime" : ""
                 }`}
               >
                 {item.label}
                 {active ? (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-[#2d7a3e]" />
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-aa-lime" />
                 ) : null}
               </Link>
             );
@@ -87,9 +101,13 @@ export function SiteHeader() {
           <SearchField />
           <Link
             href="/contact#quote"
-            className="whitespace-nowrap rounded-md bg-aa-green-dark px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-aa-green-dark-hover sm:px-5 sm:text-sm"
+            className={`whitespace-nowrap rounded-md px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-white shadow-sm transition sm:px-5 sm:text-sm ${
+              onProducts
+                ? "bg-aa-green-dark hover:bg-aa-green-dark-hover"
+                : "bg-aa-navy hover:bg-[#003a70]"
+            }`}
           >
-            Request Quote
+            Request a quote
           </Link>
         </div>
       </div>
